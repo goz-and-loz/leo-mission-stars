@@ -50,21 +50,17 @@ index.html      screens, HUD, on-screen controls
 style.css       responsive layout for phone, tablet and desktop
 game.js         the whole game: engine, missions, art, sound, saving
 manifest.json   web app manifest (fullscreen, home-screen icon)
-icons/          app icons
-test/           headless Chrome smoke tests used while building
+icon-192.png    app icon (home screen)
+icon-512.png    app icon (large)
+LICENSE         MIT
 ```
 
-## Tests
+## How it was tested
 
-`test/smoke.mjs` and `test/playthrough.mjs` drive the game in headless Chrome:
-they check movement, collecting, jumping, zone and interaction steps, star
-awards, mission locking, saving across a reload, and a full playthrough of all
-six missions (18/18 stars).
-
-```bash
-node test/smoke.mjs
-node test/playthrough.mjs
-```
+Before publishing, the game was driven in headless Chrome: movement from the
+keyboard, collecting, jumping over obstacles, zone and interaction steps, star
+awards, mission locking, progress surviving a page reload, and a full
+playthrough of all six missions (18/18 stars, no console errors).
 
 ## Notes
 
