@@ -9,6 +9,7 @@ all the sounds are generated in code.
 
 - **3D version (Arabic, with the name screen):** https://goz-and-loz.github.io/leo-mission-stars/3d/
 - **2D version (first release):** https://goz-and-loz.github.io/leo-mission-stars/
+- **Android APK (installs on the phone):** https://goz-and-loz.github.io/leo-mission-stars/download/
 
 The 3D version lives in `3d/` and uses Three.js loaded from a CDN, so it needs
 an internet connection the first time it opens.
@@ -53,6 +54,7 @@ missions stay after closing the browser.
 
 ```
 3d/             3D version (Three.js): index.html, game3d.js, style.css
+download/       Arabic download page + signed APK (WebView wrapper for the 3D game)
 index.html      screens, HUD, on-screen controls
 style.css       responsive layout for phone, tablet and desktop
 game.js         the whole game: engine, missions, art, sound, saving
@@ -75,3 +77,12 @@ playthrough of all six missions (18/18 stars, no console errors).
   models or downloaded sprites.
 - Sound is synthesised with the Web Audio API and starts after the first tap,
   as mobile browsers require.
+
+## The Android APK
+
+`download/leo-mission-stars.apk` is a 25 KB WebView wrapper (package
+`com.gozloz.leomissionstars`, minSdk 21) that opens the 3D game fullscreen. It is
+self-signed, so Android shows the usual "install from unknown sources" prompt.
+Because it loads the published game, any update to the site reaches the app
+without reinstalling it — and the app needs an internet connection to load the
+game and its Three.js files.
