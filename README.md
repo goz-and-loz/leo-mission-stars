@@ -1,0 +1,74 @@
+# Leo the Explorer – Mission Stars 🌟
+
+A colourful, playable adventure game for young children (around 7 years old).
+Six worlds, six missions, 18 stars. Built with plain HTML, CSS and JavaScript — no
+frameworks, no build step, no external assets, no network calls. All the art and
+all the sounds are generated in code.
+
+## Play
+
+Open `index.html` in any modern browser, or serve the folder:
+
+```bash
+python3 -m http.server 8080
+# then open http://localhost:8080
+```
+
+On a phone, open the page and choose **Add to Home Screen** to play it fullscreen
+like an app. Progress is saved on the device (localStorage), so stars and unlocked
+missions stay after closing the browser.
+
+## How to play
+
+| Action | Touch | Keyboard |
+| --- | --- | --- |
+| Move | on-screen arrow pad | arrow keys / WASD |
+| Jump | JUMP button | Space |
+| Interact | ACTION button | E or Enter |
+| Pause | ⏸️ button | P or Esc |
+| Mute | 🔊 button | M |
+
+- Only **Mission 1** is open at the start. Every other mission shows a lock.
+- Each mission has 5 steps. A star is earned when a group of steps is finished:
+  steps 1–2 → ⭐, steps 3–4 → ⭐⭐, final step → ⭐⭐⭐.
+- A mission is complete only with all three stars, and that unlocks the next mission.
+- Nothing punishes a mistake: unlimited tries, no timers, no losing.
+
+## The six worlds
+
+1. 🌳 **Green Forest** – The Lost Treasure: bridge, logs, coins, chest.
+2. 🏰 **Magical Castle** – The Sleeping Gate: keys, barriers, crystals, gate.
+3. 🏴‍☠️ **Pirate Island** – The Buried Treasure: gems, barrels, X mark, dig, chest.
+4. 🦕 **Dinosaur Valley** – The Lost Eggs: eggs, rocks, baby dino, nest.
+5. 🚀 **Space Adventure** – Rocket Launch: stars, craters, fuel, pad, launch.
+6. 🐠 **Underwater Kingdom** – The Pearl Crown: shells, rocks, clams, throne, pearl chest.
+
+## Files
+
+```
+index.html      screens, HUD, on-screen controls
+style.css       responsive layout for phone, tablet and desktop
+game.js         the whole game: engine, missions, art, sound, saving
+manifest.json   web app manifest (fullscreen, home-screen icon)
+icons/          app icons
+test/           headless Chrome smoke tests used while building
+```
+
+## Tests
+
+`test/smoke.mjs` and `test/playthrough.mjs` drive the game in headless Chrome:
+they check movement, collecting, jumping, zone and interaction steps, star
+awards, mission locking, saving across a reload, and a full playthrough of all
+six missions (18/18 stars).
+
+```bash
+node test/smoke.mjs
+node test/playthrough.mjs
+```
+
+## Notes
+
+- The character is drawn in 2D (canvas) in a cartoon style; there are no 3D
+  models or downloaded sprites.
+- Sound is synthesised with the Web Audio API and starts after the first tap,
+  as mobile browsers require.
