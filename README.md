@@ -7,7 +7,13 @@ all the sounds are generated in code.
 
 ## Play
 
-Open `index.html` in any modern browser, or serve the folder:
+- **3D version (Arabic, with the name screen):** https://goz-and-loz.github.io/leo-mission-stars/3d/
+- **2D version (first release):** https://goz-and-loz.github.io/leo-mission-stars/
+
+The 3D version lives in `3d/` and uses Three.js loaded from a CDN, so it needs
+an internet connection the first time it opens.
+
+Locally, open `index.html` in any modern browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8080
@@ -46,6 +52,7 @@ missions stay after closing the browser.
 ## Files
 
 ```
+3d/             3D version (Three.js): index.html, game3d.js, style.css
 index.html      screens, HUD, on-screen controls
 style.css       responsive layout for phone, tablet and desktop
 game.js         the whole game: engine, missions, art, sound, saving
